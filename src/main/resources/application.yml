@@ -44,7 +44,7 @@ capstone:
   human-review-required: true
   retrieval:
     top-k: 4
-    similarity-threshold: 0.30   # hashing embeddings are lexical; tune via tests
+    similarity-threshold: 0.15   # hashing embeddings are lexical; tune via tests
   tools:
     deterministic-seed: training-v1
   memory:

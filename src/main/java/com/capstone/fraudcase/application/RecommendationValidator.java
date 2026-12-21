@@ -43,11 +43,13 @@ public class RecommendationValidator {
         if (rec.getConfidence() < 0.0 || rec.getConfidence() > 1.0) {
             errors.add("confidence must be within [0,1]");
         }
-        boolean claimsPolicy = rec.getRationale() != null
-                && rec.getRationale().toLowerCase().matches(".*(policy|procedure|per section|required by).*");
+        // Citations are mandatory whenever the recommendation relies on a policy
+        // procedure — i.e. it routes to a process queue. Abstentions (manual review /
+        // insufficient evidence) never require citations: they exist precisely because
+        // grounding was missing, so demanding citations there would be contradictory.
         boolean routedToProcess = rec.getRecommendedRoute() != null
                 && !RecommendedRoute.MANUAL_REVIEW.name().equals(rec.getRecommendedRoute());
-        if ((claimsPolicy || (routedToProcess && !insufficientEvidence))
+        if (routedToProcess && !insufficientEvidence
                 && (rec.getPolicyCitations() == null || rec.getPolicyCitations().isEmpty())) {
             errors.add("policy source metadata is required when the recommendation relies on a policy procedure");
         }

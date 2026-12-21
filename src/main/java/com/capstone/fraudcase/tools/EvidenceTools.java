@@ -37,15 +37,18 @@ public class EvidenceTools {
     private final ToolTraceRepository traceRepository;
     private final EvidenceItemRepository evidenceRepository;
     private final PolicyKnowledgeService policyKnowledgeService;
+    private final com.capstone.fraudcase.application.AuditService auditService;
 
     public EvidenceTools(DeterministicSignals signals,
                          ToolTraceRepository traceRepository,
                          EvidenceItemRepository evidenceRepository,
-                         PolicyKnowledgeService policyKnowledgeService) {
+                         PolicyKnowledgeService policyKnowledgeService,
+                         com.capstone.fraudcase.application.AuditService auditService) {
         this.signals = signals;
         this.traceRepository = traceRepository;
         this.evidenceRepository = evidenceRepository;
         this.policyKnowledgeService = policyKnowledgeService;
+        this.auditService = auditService;
     }
 
     private <T> T traced(String toolName, String requestKey, Supplier<T> computation,
@@ -212,6 +215,21 @@ public class EvidenceTools {
                     return result;
                 },
                 r -> "queue=%s target=%s".formatted(r.queue(), r.targetDateTime()));
+    }
+
+    @Tool(description = "Persist an append-only audit event for an important action. Returns the event id and timestamp.")
+    public java.util.Map<String, String> saveAuditEvent(
+            @ToolParam(description = "Event type, e.g. ANALYSIS_NOTE") String eventType,
+            @ToolParam(description = "Short non-sensitive summary of the event") String summary) {
+        return traced("saveAuditEvent", eventType,
+                () -> {
+                    var event = auditService.record(CaseToolContext.currentCaseId(),
+                            eventType, com.capstone.fraudcase.domain.enums.ActorType.SYSTEM, summary);
+                    return java.util.Map.of(
+                            "eventId", String.valueOf(event.getEventId()),
+                            "timestamp", event.getTimestamp().toString());
+                },
+                r -> "eventId=" + r.get("eventId"));
     }
 
     @Tool(description = "Search approved policy documents for procedure guidance relevant to a query. Returns matching chunks with source, section, chunk id and similarity score.")
