@@ -1,0 +1,4 @@
+{"channel":"CALL_CENTRE","customerRef":"CUST-CONTRA","accountAgeBand":"OVER_2_YEARS","customerPresent":true,
+ "statement":"I do not recognise this online purchase.","consentToInvestigate":true,
+ "transactions":[{"transactionId":"TXN-CONTRA-601","amount":199.00,"currency":"USD","merchant":"MRC-STREAM-14","channel":"ECOMMERCE","status":"POSTED"}],
+ "claim":{"recognisesMerchant":false,"cardPossession":true,"claimedIssue":"UNAUTHORISED"}}

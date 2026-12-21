@@ -1,0 +1,4 @@
+{"channel":"WEB","customerRef":"CUST-DUPL","accountAgeBand":"OVER_2_YEARS","customerPresent":true,
+ "statement":"I was charged twice for the same purchase.","consentToInvestigate":true,
+ "transactions":[{"transactionId":"TXN-DUP-901","amount":50.00,"currency":"USD","merchant":"MRC-SHOP-1","channel":"ECOMMERCE","status":"POSTED"}],
+ "claim":{"recognisesMerchant":true,"cardPossession":true,"claimedIssue":"DUPLICATE"}}

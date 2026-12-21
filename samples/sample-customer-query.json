@@ -1,0 +1,4 @@
+{"channel":"WEB","customerRef":"CUST-CLEAN","accountAgeBand":"OVER_2_YEARS","customerPresent":true,
+ "statement":"Can you explain what this charge is for? I am not disputing it yet.","consentToInvestigate":true,
+ "transactions":[{"transactionId":"TXN-QUERY-701","amount":15.99,"currency":"USD","merchant":"MRC-SHOP-2","channel":"ECOMMERCE","status":"POSTED"}],
+ "claim":{"recognisesMerchant":true,"cardPossession":true,"claimedIssue":"QUERY"}}

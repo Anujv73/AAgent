@@ -1,0 +1,4 @@
+{"channel":"CALL_CENTRE","customerRef":"CUST-9F2A","accountAgeBand":"OVER_2_YEARS","customerPresent":true,
+ "statement":"I do not recognise this purchase.","consentToInvestigate":true,
+ "transactions":[{"transactionId":"TXN-LOST-1","amount":75.00,"currency":"USD","merchant":"MRC-X","channel":"ECOMMERCE","status":"POSTED"}],
+ "claim":{"recognisesMerchant":false,"cardPossession":true,"claimedIssue":"UNAUTHORISED"}}

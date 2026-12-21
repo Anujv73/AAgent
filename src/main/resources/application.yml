@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: fraud-case-agent
+  datasource:
+    url: jdbc:h2:file:${CAPSTONE_DB_PATH:./data/fraudcase};AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  ai:
+    model:
+      chat: none   # set to "openai" (and OPENAI_API_KEY) to enable a live model
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+    # NOTE: no model is configured by default. To enable LLM mode set:
+    #   spring.ai.model.chat=openai and the OPENAI_API_KEY env var.
+    # Without them the application still runs; LLM mode falls back safely
+    # to an INSUFFICIENT_EVIDENCE / manual-review recommendation.
+
+server:
+  port: 8090
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+capstone:
+  processor-mode: rules   # llm | rules
+  human-review-required: true
+  retrieval:
+    top-k: 4
+    similarity-threshold: 0.30   # hashing embeddings are lexical; tune via tests
+  tools:
+    deterministic-seed: training-v1
+  memory:
+    window-size: 20
+  safety:
+    allow-financial-actions: false
+    allow-customer-contact: false
+  knowledge:
+    directory: classpath:knowledge/
